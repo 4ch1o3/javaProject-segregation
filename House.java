@@ -1,14 +1,4 @@
-public enum State {
-    NONE,
-    UNHAPPY,
-    HAPPY;
-}
 
-public enum Type {
-    HEADS,
-    TAILS,
-    EMPTY;
-}
 
 public class House {
     private Type type; // type
