@@ -21,8 +21,7 @@ public class House {
     //            all the neighbors(>1) are like this
     public void updateState(double tolerance, boolean diversity) {
         if(diversity == false) {
-
-        }
+                    }
         else {
 
         }

@@ -70,21 +70,24 @@ public class Segregation {
             for(int c=0; c<this.size; c++) {
                 switch(getStateAt(r, c)) {
                     case NONE :
-                        states[1]++;
+                        states[0]++;
                     case UNHAPPY :
-                        states[2]++;
+                        states[1]++;
                     case HAPPY :
-                        states[3]++;
+                        states[2]++;
                 }
             }
         }
+        System.out.println(states);
         return states;
     }
 
-    // // return the number of segregated houses
-    // public int countSegregated() {
-
-    // }
+    // return the number of segregated houses
+    public int countSegregated() {
+        int countSeg = 0;
+        
+        return countSeg;
+    }
 
     // return the house type at [r, c]
     public Type getTypeAt(int r, int c) {
