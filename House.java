@@ -1,7 +1,10 @@
+import java.util.Random;
+
 public class House {
     private Type type; // type
     private State state; // state
-    private House[] neighbors; // neighbors
+    private House[] neighbors; // neighbors [N, E, W, S, NE, NW, SE, SW]
+    // each is house
 
     // constructor
     public House(Type type) {
@@ -20,15 +23,25 @@ public class House {
     // unhappy if diversity is true and
     //            all the neighbors(>1) are like this
     public void updateState(double tolerance, boolean diversity) {
+        int cnt = 0;
+        
+        for(House i : neighbors) {
+            if(i.getType() == this.type)
+                cnt++;
+        }
         if(diversity == false) {
-                    }
-        else {
-
+            if((cnt/8)*0.01 >= tolerance)
+                this.state = State.HAPPY;
+        }
+        else { // diversity == true
+            if((cnt/8)*0.01 >= tolerance && cnt != 8)
+                this.state = State.HAPPY;
         }
     }
 
     // move to a new place (swap type and state)
     public void moveTo(House other) {
+        // this.State = i, other.State = j
         
         
     }
@@ -58,12 +71,23 @@ public class House {
 
     // return true if all neighbors are like this
     public boolean isSegregated() {
-
+        boolean tf = false;
+        for(House i : neighbors) {
+            if(i.getType() == this.type)
+                tf = true;
+            else
+                tf = false;
+        }
+        return tf;
     }
 
     // return string representation
     // HEAD 0, TAIL #
     public String toString() {
+        String row;
+        System.out.println('0');
+        System.out.println('#');
+        System.out.println(' ');
 
     }
 }

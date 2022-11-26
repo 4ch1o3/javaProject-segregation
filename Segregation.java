@@ -33,14 +33,17 @@ public class Segregation {
         
         int r = new Random().nextInt(this.size); // row
         int c = new Random().nextInt(this.size); // column
+        // random num in between 0 to this.size
 
         // House[r][c]
     }
 
     // move to a randomly chosen empty house if a house is unhappy
-    // public void move() {
-    //     House.moveTo();
-    // }
+    public void move() {
+        int r = new Random().nextInt(this.size); // row
+        int c = new Random().nextInt(this.size);
+        House.moveTo(city[r][c]);
+    }
 
     // return an array of type counts
     // [HEADS, TAILS, EMPTY]
