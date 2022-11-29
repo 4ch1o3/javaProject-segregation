@@ -2,48 +2,97 @@ import java.util.Random;
 
 public class Segregation {
     // city
-    private boolean diversity;
 
     private House[][] city;
     private int size = 25;
-
-    private double emptyRate;
-    private double headProb;
-    private double tailProb;
 
     // construct a city of size x size houses
     // each house is empty w.p emptyRate
     // each occupied house is HEADS w.p 0.5 and TAILS w.p 0.5
     public Segregation(int size, double emptyRate) {
-        city = new House[size][size];
-        this.size = size;
-        this.emptyRate = emptyRate;
-        this.headProb = (1-emptyRate*0.01)*0.5;
-        this.tailProb = (1-emptyRate*0.01)*0.5;
+        this.city = new House[size][size];
+        double[] arr = new double[size*size];
 
-        System.out.println(city);
-        System.out.println(size);
-        System.out.println(headProb+", "+tailProb);
+        double rand = new Random().nextInt(1);
+        // for(int i=0; i<this.size; i++) {
+        //     for(int j=0; j<this.size; j++) {
+                // int temp;
+                
+                // for(int i=1; i<=10; i++) {
+                //     temp = new Random().nextInt(10);
+
+                //     if(temp == 1 && temp == 2) // 20%
+                //         city[r][c] = new House(Type.EMPTY);
+                //     else if(temp >= 3 && temp <= 6) // 40%
+                //         city[r][c] = new House(Type.HEADS);
+                //     else // 40%
+                //         city[r][c] = new House(Type.TAILS);
+                // }
+            // }
+
+        for(int i=0; i<size*size*emptyRate; i++) {
+            arr[i] = 1;
+        }
+        for(int i=(int) (size*size*emptyRate+1); i<size*size; i++) {
+            arr[i] = rand;
+        }
+
+        // initializing each house in city, setting empty ones first
+        for(int r=0; r<this.size; r++) {
+            for(int c=0; c<this.size; c++) {
+
+                if(arr[c] == 1)
+                    city[r][c] = new House(Type.EMPTY);
+
+                else if(arr[c] >= 0 && arr[c] < 0.5) 
+                    city[r][c] = new House(Type.HEADS);
+
+                else if(arr[c] >= 0.5 && arr[c] < 1)
+                    city[r][c] = new House(Type.TAILS);
+            }
+        }
+        
+        // neighbor set
+        for(int r=0; r<this.size; r++) {
+            for(int c=0; c<this.size; c++) {
+                           
+            }
+        }
     }
 
     // update the state of each house
     public void updateState(double tolerance, boolean diversity) {
-        double t = tolerance;
-        this.diversity = diversity;
-        
-        int r = new Random().nextInt(this.size); // row
-        int c = new Random().nextInt(this.size); // column
-        // random num in between 0 to this.size
+        for(int r=0; r<this.size; r++) {
+            for(int c=0; c<this.size; c++) {
+                city[r][c].updateState(tolerance, diversity);
+            }
+        }
+    }
 
-        // House[r][c]
+    private House findEmpty() {
+        House randomEmpty = city[0][0]; // initializing
+        while(randomEmpty.getType() == Type.EMPTY) {
+            int r = new Random().nextInt(this.size);
+            int c = new Random().nextInt(this.size);
+            randomEmpty = city[r][c]; // find random empty house
+        }
+        return randomEmpty;
     }
 
     // move to a randomly chosen empty house if a house is unhappy
     public void move() {
-        int r = new Random().nextInt(this.size); // row
-        int c = new Random().nextInt(this.size);
-        House.moveTo();
-    }
+        int n = 0;
+        while(countStates()[2] != 0) // while unhappy house exists ...
+            for(int r=0; r<this.size; r++) {
+                for(int c=0; c<this.size; c++) {
+                    if(getStateAt(r, c) == State.UNHAPPY)
+                        city[r][c].moveTo(this.findEmpty());
+                    else
+                        continue;
+                }
+            }
+            printStep(n+1);
+        }
 
     // return an array of type counts
     // [HEADS, TAILS, EMPTY]
@@ -62,7 +111,6 @@ public class Segregation {
             }
         }
         return types;
-        // System.out.println(types.toString);
     }
 
     // return an array of state counts
@@ -88,7 +136,12 @@ public class Segregation {
     // return the number of segregated houses
     public int countSegregated() {
         int countSeg = 0;
-        
+        for(int r=0; r<this.size; r++) {
+            for(int c=0; c<this.size; c++) {
+                if(city[r][c].isSegregated())
+                    countSeg++;
+            }
+        }
         return countSeg;
     }
 
@@ -104,12 +157,19 @@ public class Segregation {
 
     // print the types of houses: size x size
     public void printCity() {
-        
+        for (int r = 0; r < this.size; r++) {
+            for (int c = 0; c < this.size; c++) {
+                city[r][c].toString();
+            }
+            System.out.println();
+        }
     }
 
-    // // print the statistics and the types of houses
-    // // step (empty / unhappy / happy / segregated)
-    // public void printStep(int n) {
-
-    // }
+    // print the statistics and the types of houses
+    // step (empty / unhappy / happy / segregated)
+    public void printStep(int n) {
+        System.out.print("===== " + n + " ===== ");
+        System.out.println("( " + ")");
+        printCity();
+    }
 }

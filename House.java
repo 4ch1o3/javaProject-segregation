@@ -11,9 +11,19 @@ public class House {
         this.type = type;
     }
 
+    private State randomState() {
+        int rs = new Random().nextInt(State.values().length);
+        return State.values()[rs];
+    }
+
     // neighbors (N, E, W, S, NE, NW, SE, SW)
+    // Segregation class에서 set한 neighbors 를 매개
     public void setNeighbors(House[] neighbors) {
         this.neighbors = neighbors;
+
+        // for(House i : neighbors) {
+        //     i.state = randomState();
+        }
     }
 
     // update state
@@ -23,9 +33,9 @@ public class House {
     //            all the neighbors(>1) are like this
     public void updateState(double tolerance, boolean diversity) {
         int cnt = 0;
-        
-        for(House i : neighbors) {
-            if(i.getType() == this.type)
+
+        for(int i=0; i<neighbors.length; i++) {
+            if(neighbors[i].getType() == this.type)
                 cnt++;
         }
         if(diversity == false) {
@@ -38,7 +48,7 @@ public class House {
             if((cnt/8)*0.01 >= tolerance && cnt != 8)
                 this.state = State.HAPPY;
             else if((cnt/8)*0.01 >= tolerance && cnt != 8)
-                this.state = State.UNHAPPY
+                this.state = State.UNHAPPY;
         }
         else {
             this.state = State.NONE;
@@ -48,8 +58,19 @@ public class House {
     // move to a new place (swap type and state)
     public void moveTo(House other) {
         // this.State = i, other.State = j
+        other.state = State.NONE;
+        other.type = Type.EMPTY;
         
-        
+        State tempState = State.NONE;
+        Type tempType = Type.EMPTY;
+
+        tempState = this.state;
+        this.state = other.state;
+        other.state = tempState;
+
+        tempType = this.type;
+        this.type = other.type;
+        other.type = tempType;
     }
 
     // return type
@@ -90,11 +111,11 @@ public class House {
     // return string representation
     // HEAD 0, TAIL #
     public String toString() {
-        switch(this.state)
+        switch(this.type)
         {
-            case HAPPY :    
+            case HEADS :    
                 return "0";
-            case UNHAPPY :
+            case TAILS :
                 return "#";
             // case NONE :
             //     return " ";

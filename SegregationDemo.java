@@ -1,6 +1,6 @@
 public class SegregationDemo {
     public static void main(String[] args) {
-        int size = 20;
+        int size = 25;
         double emptyRate = 0.2;
         double tolerance = 0.3;
         boolean diversity = false;
