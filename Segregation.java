@@ -42,7 +42,7 @@ public class Segregation {
     public void move() {
         int r = new Random().nextInt(this.size); // row
         int c = new Random().nextInt(this.size);
-        House.moveTo(city[r][c]);
+        House.moveTo();
     }
 
     // return an array of type counts
@@ -102,10 +102,10 @@ public class Segregation {
         return city[r][c].getState();
     }
 
-    // // print the types of houses: size x size
-    // public void printCity() {
-
-    // }
+    // print the types of houses: size x size
+    public void printCity() {
+        
+    }
 
     // // print the statistics and the types of houses
     // // step (empty / unhappy / happy / segregated)

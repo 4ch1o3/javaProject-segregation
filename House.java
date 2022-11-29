@@ -14,7 +14,6 @@ public class House {
     // neighbors (N, E, W, S, NE, NW, SE, SW)
     public void setNeighbors(House[] neighbors) {
         this.neighbors = neighbors;
-
     }
 
     // update state
@@ -32,10 +31,17 @@ public class House {
         if(diversity == false) {
             if((cnt/8)*0.01 >= tolerance)
                 this.state = State.HAPPY;
+            else if((cnt/8)*0.01 < tolerance)
+                this.state = State.UNHAPPY;
         }
-        else { // diversity == true
+        else if(diversity == true) {
             if((cnt/8)*0.01 >= tolerance && cnt != 8)
                 this.state = State.HAPPY;
+            else if((cnt/8)*0.01 >= tolerance && cnt != 8)
+                this.state = State.UNHAPPY
+        }
+        else {
+            this.state = State.NONE;
         }
     }
 
@@ -84,10 +90,16 @@ public class House {
     // return string representation
     // HEAD 0, TAIL #
     public String toString() {
-        String row;
-        System.out.println('0');
-        System.out.println('#');
-        System.out.println(' ');
-
+        switch(this.state)
+        {
+            case HAPPY :    
+                return "0";
+            case UNHAPPY :
+                return "#";
+            // case NONE :
+            //     return " ";
+            default :
+                return " ";
+        }
     }
 }
