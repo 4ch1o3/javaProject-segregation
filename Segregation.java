@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Random;
 
@@ -43,9 +42,10 @@ public class Segregation {
             }
         }
         
-        // neighbor set
+        // setting neighbors
         House[] nb = new House[8];
 
+        // initializing neighbors
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
                     nb[0] = city[(r+size-1)/size][(c+size)/size]; // neighbor at N
