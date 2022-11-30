@@ -19,23 +19,24 @@ public class Segregation {
         for(int i=0; i<size*size*emptyRate; i++) {
             probGiver.add(1.0);
         }
-        for(int i=(int) (size*size*emptyRate+1); i<size*size; i++) {
+        for(int i=(int) ((size*size*emptyRate)+1); i<size*size+1; i++) {
             double rand = new Random().nextDouble(1.0);
             probGiver.add(rand);
         }
-
+        int i=0;
         // initializing each house in city
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
                 // shuffles the probGiver
                 Collections.shuffle(probGiver);
-
-                if(probGiver.get(c) == 1.0)
+            
+                if(probGiver.get(i) == 1.0)
                     this.city[r][c] = new House(Type.EMPTY);
-                else if(probGiver.get(c) >= 0 && probGiver.get(c) < 0.5) 
+                else if(probGiver.get(i) >= 0 && probGiver.get(i) < 0.5) 
                     this.city[r][c] = new House(Type.HEADS);
-                else if(probGiver.get(c) >= 0.5 && probGiver.get(c) < 1.0)
+                else if(probGiver.get(i) >= 0.5 && probGiver.get(i) < 1.0)
                     this.city[r][c] = new House(Type.TAILS);
+                i++;
             }
         }
         
@@ -81,7 +82,7 @@ public class Segregation {
     public void move() {
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
-                if(getStateAt(r, c) == State.UNHAPPY)
+                if(city[r][c].isUnhappy())
                     city[r][c].moveTo(this.findEmpty());
                 else
                     continue;

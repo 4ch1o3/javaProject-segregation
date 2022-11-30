@@ -93,14 +93,17 @@ public class House {
     // return true if all neighbors are like this
     public boolean isSegregated() {
         boolean tf = false;
-        for(House i : neighbors) {
-            if(i.getType() == this.type) {
-                tf = true;
-                continue;
-            }
-            else {
-                tf = false;
-                break;
+        if(this.type == Type.EMPTY) return tf;
+        else {
+            for(House i : neighbors) {
+                if(i.getType() == this.type || i.getType() == Type.EMPTY) {
+                    tf = true;
+                    continue;
+                }
+                else {
+                    tf = false;
+                    break;
+                }
             }
         }
         return tf;
@@ -117,7 +120,7 @@ public class House {
                 return "#";
 
             default :
-                return ".";
+                return " ";
         }
     }
 }
