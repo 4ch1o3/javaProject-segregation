@@ -93,6 +93,11 @@ public class Segregation {
     // [HEADS, TAILS, EMPTY]
     public int[] countTypes() {
         int[] types = new int[3];
+
+        // initializing
+        for (int i = 0; i < 3; i++)
+            types[i] = 0;
+
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
                 switch(getTypeAt(r, c)) {
@@ -115,6 +120,12 @@ public class Segregation {
     // [NONE, UNHAPPY, HAPPY]
     public int[] countStates() {
         int[] states = new int[3];
+
+        // initializing
+        for(int i=0; i<3; i++)
+            states[i] = 0;
+
+        // counting
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
                 switch(getStateAt(r, c)) {
@@ -129,10 +140,6 @@ public class Segregation {
                         break;
                 }
             }
-        }
-        for(int i=0; i<3; i++) {
-            System.out.print(states[i]);
-            System.out.print(" / ");
         }
         return states;
     }
@@ -174,7 +181,10 @@ public class Segregation {
     public void printStep(int n) {
         System.out.print("===== " + n + " ===== ");
         System.out.print("( ");
-        this.countStates();
+        for(int i=0; i<3; i++) {
+            System.out.print(this.countStates()[i]);
+            System.out.print(" / ");
+        }
         System.out.print(this.countSegregated());
         System.out.println(" )");
         

@@ -114,8 +114,7 @@ public class House {
                 return "0";
             case TAILS :
                 return "#";
-            // case NONE :
-            //     return " ";
+
             default :
                 return ".";
         }
