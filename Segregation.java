@@ -129,17 +129,9 @@ public class Segregation {
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
                 // System.out.println(getStateAt(r, c));
-                switch(getStateAt(r, c)) {
-                    case NONE :
-                        states[0]++;
-                        break;
-                    case UNHAPPY :
-                        states[1]++;
-                        break;
-                    case HAPPY :
-                        states[2]++;
-                        break;
-                }
+                if(city[r][c].isEmpty()) states[0]++;
+                else if(city[r][c].isUnhappy()) states[1]++;
+                else if(city[r][c].isHappy()) states[2]++;
             }
         }
         return states;
