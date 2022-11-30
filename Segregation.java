@@ -24,6 +24,7 @@ public class Segregation {
             probGiver.add(rand);
         }
         int i=0;
+
         // initializing each house in city
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
@@ -179,8 +180,8 @@ public class Segregation {
             System.out.print(this.countStates()[i]);
             System.out.print(" / ");
         }
-        System.out.print(this.countSegregated());
-        System.out.println(" )");
+        System.out.print(this.countSegregated() + " )");
+        System.out.println();
         
         printCity();
         System.out.println();
