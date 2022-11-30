@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Random;
 
 public class Segregation {
@@ -11,28 +14,32 @@ public class Segregation {
     // each occupied house is HEADS w.p 0.5 xand TAILS w.p 0.5
     public Segregation(int size, double emptyRate) {
         this.city = new House[size][size];
-        double[] arr = new double[size*size];
+
+        // making an arraylist to allocate prob afterwards
+        ArrayList<Double> probGiver = new ArrayList<>();
 
         for(int i=0; i<size*size*emptyRate; i++) {
-            arr[i] = 1;
+            probGiver.add(1.0);
         }
         for(int i=(int) (size*size*emptyRate+1); i<size*size; i++) {
             double rand = new Random().nextDouble(1.0);
-            arr[i] = rand;
+            probGiver.add(rand);
         }
 
-        // initializing each house in city, setting empty ones first
+        // initializing each house in city
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
+                // shuffles the probGiver
+                Collections.shuffle(probGiver);
 
-                if(arr[c] == 1)
+                if(probGiver.get(c) == 1.0)
                     this.city[r][c] = new House(Type.EMPTY);
-
-                else if(arr[c] >= 0 && arr[c] < 0.5) 
-                    this.city[r][c] = new House(Type.HEADS);
-
-                else if(arr[c] >= 0.5 && arr[c] < 1)
-                    this.city[r][c] = new House(Type.TAILS);
+                else {
+                    if(probGiver.get(c) >= 0 && probGiver.get(c) < 0.5) 
+                        this.city[r][c] = new House(Type.HEADS);
+                    else if(probGiver.get(c) >= 0.5 && probGiver.get(c) < 1.0)
+                        this.city[r][c] = new House(Type.TAILS);
+                }
             }
         }
         
