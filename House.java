@@ -12,18 +12,11 @@ public class House {
         this.state = State.NONE;
     }
 
-    // private State randomState() {
-    //     int rs = new Random().nextInt(State.values().length);
-    //     return State.values()[rs];
-    // }
-
     // neighbors (N, E, W, S, NE, NW, SE, SW)
     // Segregation class에서 set한 neighbors 를 매개
     public void setNeighbors(House[] neighbors) {
         this.neighbors = neighbors;
-
     }
-    
 
     // update state
     // unhappy if # of neighbors is 0 or
@@ -119,7 +112,7 @@ public class House {
             // case NONE :
             //     return " ";
             default :
-                return ".";
+                return " ";
         }
     }
 }
