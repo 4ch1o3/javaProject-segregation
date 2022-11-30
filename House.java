@@ -93,10 +93,14 @@ public class House {
     public boolean isSegregated() {
         boolean tf = false;
         for(House i : neighbors) {
-            if(i.getType() == this.type)
+            if(i.getType() == this.type) {
                 tf = true;
-            else
+                continue;
+            }
+            else {
                 tf = false;
+                break;
+            }
         }
         return tf;
     }
@@ -113,7 +117,7 @@ public class House {
             // case NONE :
             //     return " ";
             default :
-                return " ";
+                return ".";
         }
     }
 }

@@ -69,7 +69,7 @@ public class Segregation {
 
     private House findEmpty() {
         House randomEmpty = city[0][0]; // initializing
-        while(randomEmpty.getType() == Type.EMPTY) {
+        while(randomEmpty.getType() != Type.EMPTY) {
             int r = new Random().nextInt(this.size);
             int c = new Random().nextInt(this.size);
             randomEmpty = city[r][c]; // find random empty house
@@ -98,10 +98,13 @@ public class Segregation {
                 switch(getTypeAt(r, c)) {
                     case HEADS :
                         types[0]++;
+                        break;
                     case TAILS :
                         types[1]++;
+                        break;
                     case EMPTY :
                         types[2]++;
+                        break;
                 }
             }
         }
@@ -117,10 +120,13 @@ public class Segregation {
                 switch(getStateAt(r, c)) {
                     case NONE :
                         states[0]++;
+                        break;
                     case UNHAPPY :
                         states[1]++;
+                        break;
                     case HAPPY :
                         states[2]++;
+                        break;
                 }
             }
         }
@@ -169,8 +175,10 @@ public class Segregation {
         System.out.print("===== " + n + " ===== ");
         System.out.print("( ");
         this.countStates();
-        System.out.println(this.countSegregated());
-        System.out.println();
+        System.out.print(this.countSegregated());
+        System.out.println(" )");
+        
         printCity();
+        System.out.println();
     }
 }

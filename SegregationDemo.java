@@ -8,7 +8,7 @@ public class SegregationDemo {
         Segregation sim = new Segregation(size, emptyRate);
         sim.updateState(tolerance, diversity);
         sim.printStep(0);
-        for(int n=0; n<200; n++) {
+        for(int n=0; n<3; n++) {
             sim.move();
             sim.updateState(tolerance, diversity);
             sim.printStep(n+1);
