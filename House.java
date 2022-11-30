@@ -34,7 +34,7 @@ public class House {
         int cnt = 0;
         
         for(int i=0; i<this.neighbors.length; i++) {
-            if(neighbors[i].getType() == this.type)
+            if(this.neighbors[i].getType() == this.type)
                 cnt++;
         }
         if(diversity == false) {

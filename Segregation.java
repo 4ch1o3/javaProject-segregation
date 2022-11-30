@@ -75,7 +75,6 @@ public class Segregation {
 
     // move to a randomly chosen empty house if a house is unhappy
     public void move() {
-        int n = 0;
         while(countStates()[2] != 0) // while unhappy house exists ...
             for(int r=0; r<this.size; r++) {
                 for(int c=0; c<this.size; c++) {
@@ -85,7 +84,6 @@ public class Segregation {
                         continue;
                 }
             }
-            printStep(n+1);
         }
 
     // return an array of type counts
@@ -96,11 +94,11 @@ public class Segregation {
             for(int c=0; c<this.size; c++) {
                 switch(getTypeAt(r, c)) {
                     case HEADS :
-                        types[1]++;
+                        types[0]++;
                     case TAILS :
-                        types[2]++;
+                        types[1]++;
                     case EMPTY :
-                        types[3]++;
+                        types[2]++;
                 }
             }
         }
@@ -153,7 +151,7 @@ public class Segregation {
     public void printCity() {
         for (int r = 0; r < this.size; r++) {
             for (int c = 0; c < this.size; c++) {
-                this.city[r][c].toString();
+                System.out.print(this.city[r][c].toString());
             }
             System.out.println();
         }
@@ -163,7 +161,13 @@ public class Segregation {
     // step (empty / unhappy / happy / segregated)
     public void printStep(int n) {
         System.out.print("===== " + n + " ===== ");
-        System.out.println("( " + ")");
+        System.out.print("( ");
+        for(int i=0; i<3; i++) {
+            System.out.print(this.countStates()[i]);
+            System.out.print(" / ");
+        }
+        System.out.println(this.countSegregated());
+        System.out.println();
         printCity();
     }
 }
