@@ -8,32 +8,16 @@ public class Segregation {
 
     // construct a city of size x size houses
     // each house is empty w.p emptyRate
-    // each occupied house is HEADS w.p 0.5 and TAILS w.p 0.5
+    // each occupied house is HEADS w.p 0.5 xand TAILS w.p 0.5
     public Segregation(int size, double emptyRate) {
         this.city = new House[size][size];
         double[] arr = new double[size*size];
-
-        double rand = new Random().nextInt(1);
-        // for(int i=0; i<this.size; i++) {
-        //     for(int j=0; j<this.size; j++) {
-                // int temp;
-                
-                // for(int i=1; i<=10; i++) {
-                //     temp = new Random().nextInt(10);
-
-                //     if(temp == 1 && temp == 2) // 20%
-                //         city[r][c] = new House(Type.EMPTY);
-                //     else if(temp >= 3 && temp <= 6) // 40%
-                //         city[r][c] = new House(Type.HEADS);
-                //     else // 40%
-                //         city[r][c] = new House(Type.TAILS);
-                // }
-            // }
 
         for(int i=0; i<size*size*emptyRate; i++) {
             arr[i] = 1;
         }
         for(int i=(int) (size*size*emptyRate+1); i<size*size; i++) {
+            double rand = new Random().nextDouble(1.0);
             arr[i] = rand;
         }
 
@@ -42,20 +26,30 @@ public class Segregation {
             for(int c=0; c<this.size; c++) {
 
                 if(arr[c] == 1)
-                    city[r][c] = new House(Type.EMPTY);
+                    this.city[r][c] = new House(Type.EMPTY);
 
                 else if(arr[c] >= 0 && arr[c] < 0.5) 
-                    city[r][c] = new House(Type.HEADS);
+                    this.city[r][c] = new House(Type.HEADS);
 
                 else if(arr[c] >= 0.5 && arr[c] < 1)
-                    city[r][c] = new House(Type.TAILS);
+                    this.city[r][c] = new House(Type.TAILS);
             }
         }
         
         // neighbor set
+        House[] nb = new House[8];
+
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
-                           
+                    nb[0] = city[(r+size-1)/size][(c+size)/size]; // neighbor at N
+                    nb[1] = city[(r+size)/size][(c+size+1)/size]; // neighbor at E
+                    nb[2] = city[(r+size)/size][(c+size-1)/size]; // neighbor at W
+                    nb[3] = city[(r+size+1)/size][(c+size)/size]; // neighbor at S
+                    nb[4] = city[(r+size-1)/size][(c+size+1)/size]; // neighbor at NE
+                    nb[5] = city[(r+size-1)/size][(c+size-1)/size]; // neighbor at NW
+                    nb[6] = city[(r+size+1)/size][(c+size+1)/size]; // neighbor at SE
+                    nb[7] = city[(r+size+1)/size][(c+size-1)/size]; // neighbor at SW
+                city[r][c].setNeighbors(nb);
             }
         }
     }
@@ -64,7 +58,7 @@ public class Segregation {
     public void updateState(double tolerance, boolean diversity) {
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
-                city[r][c].updateState(tolerance, diversity);
+                this.city[r][c].updateState(tolerance, diversity);
             }
         }
     }
@@ -147,19 +141,19 @@ public class Segregation {
 
     // return the house type at [r, c]
     public Type getTypeAt(int r, int c) {
-        return city[r][c].getType();
+        return this.city[r][c].getType();
     }
 
     // return the house state at [r, c]
     public State getStateAt(int r, int c) {
-        return city[r][c].getState();
+        return this.city[r][c].getState();
     }
 
     // print the types of houses: size x size
     public void printCity() {
         for (int r = 0; r < this.size; r++) {
             for (int c = 0; c < this.size; c++) {
-                city[r][c].toString();
+                this.city[r][c].toString();
             }
             System.out.println();
         }

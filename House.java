@@ -1,4 +1,4 @@
-import java.util.Random;
+// import java.util.Random;
 
 public class House {
     private Type type; // type
@@ -9,22 +9,21 @@ public class House {
     // constructor
     public House(Type type) {
         this.type = type;
+        this.state = State.NONE;
     }
 
-    private State randomState() {
-        int rs = new Random().nextInt(State.values().length);
-        return State.values()[rs];
-    }
+    // private State randomState() {
+    //     int rs = new Random().nextInt(State.values().length);
+    //     return State.values()[rs];
+    // }
 
     // neighbors (N, E, W, S, NE, NW, SE, SW)
     // Segregation class에서 set한 neighbors 를 매개
     public void setNeighbors(House[] neighbors) {
         this.neighbors = neighbors;
 
-        // for(House i : neighbors) {
-        //     i.state = randomState();
-        }
     }
+    
 
     // update state
     // unhappy if # of neighbors is 0 or
@@ -33,8 +32,8 @@ public class House {
     //            all the neighbors(>1) are like this
     public void updateState(double tolerance, boolean diversity) {
         int cnt = 0;
-
-        for(int i=0; i<neighbors.length; i++) {
+        
+        for(int i=0; i<this.neighbors.length; i++) {
             if(neighbors[i].getType() == this.type)
                 cnt++;
         }
@@ -60,7 +59,7 @@ public class House {
         // this.State = i, other.State = j
         other.state = State.NONE;
         other.type = Type.EMPTY;
-        
+
         State tempState = State.NONE;
         Type tempType = Type.EMPTY;
 
@@ -120,7 +119,7 @@ public class House {
             // case NONE :
             //     return " ";
             default :
-                return " ";
+                return ".";
         }
     }
 }
