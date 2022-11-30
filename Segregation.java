@@ -128,6 +128,7 @@ public class Segregation {
         // counting
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
+                // System.out.println(getStateAt(r, c));
                 switch(getStateAt(r, c)) {
                     case NONE :
                         states[0]++;

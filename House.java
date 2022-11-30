@@ -24,26 +24,27 @@ public class House {
     // unhappy if diversity is true and
     //            all the neighbors(>1) are like this
     public void updateState(double tolerance, boolean diversity) {
-        int cnt = 0;
+        int cnt = 0; // opposite type
         
         for(int i=0; i<this.neighbors.length; i++) {
-            if(this.neighbors[i].getType() == this.type)
-                cnt++;
+            if (this.neighbors[i].getType() == this.type){}
+            else if(this.neighbors[i].getType() == Type.EMPTY){}
+            else cnt++;
         }
         if(this.type == Type.EMPTY)
             this.state = State.NONE;
         else {
             if(diversity == false) {
-                if((cnt/8)*0.01 >= tolerance)
-                    this.state = State.HAPPY;
-                else if((cnt/8)*0.01 < tolerance)
+                if((cnt/8.0) > tolerance)
                     this.state = State.UNHAPPY;
+                else 
+                    this.state = State.HAPPY;
             }
             else if(diversity == true) {
-                if((cnt/8)*0.01 >= tolerance && cnt != 8)
-                    this.state = State.HAPPY;
-                else if((cnt/8)*0.01 >= tolerance && cnt != 8)
+                if((cnt/8.0) > tolerance && cnt != 8)
                     this.state = State.UNHAPPY;
+                else
+                    this.state = State.HAPPY;
             }
         }
     }

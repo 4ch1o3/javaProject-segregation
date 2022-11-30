@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Random;
 
 public class SegPrototype {
@@ -8,24 +10,30 @@ public class SegPrototype {
         this.city = new House[size][size];
         
         // making an array to allocate prob afterwards
+        ArrayList<Double> probGiver = new ArrayList<>();
 
-        // 수정중 : ArrayList shuffle로 겹치지 않는 랜덤 정수 뽑아서 무작위 좌표에 HEAD, TAIL, EMPTY 부여할 예정
-        Random rand = new Random();
-        double[] probgiver = new double[size*size];
-
-        for(int i=0; i<size*size*emptyRate; i++) {
-            // probgiver[i] = 1;
+        for (int i = 0; i < size * size * emptyRate; i++) {
+            probGiver.add(1.0);
         }
-        for(int i=(int) (size*size*emptyRate); i<size*size; i++) {
-            // probgiver[i] = rand.nextDouble(1);
+        for (int i = (int) (size * size * emptyRate + 1); i < size * size; i++) {
+            double rand = new Random().nextDouble(1.0);
+            probGiver.add(rand);
         }
 
-        // initialize each house with type empty
-        for(int r=0; r<this.size; r++) {
-            for(int c=0; c<this.size; c++) {
-                rand.nextInt(size*size);
+        // initializing each house in city
+        for (int r = 0; r < this.size; r++) {
+            for (int c = 0; c < this.size; c++) {
+                // shuffles the probGiver
+                Collections.shuffle(probGiver);
 
-
+                if (probGiver.get(c) == 1.0)
+                    this.city[r][c] = new House(Type.EMPTY);
+                else {
+                    if (probGiver.get(c) >= 0 && probGiver.get(c) < 0.5)
+                        this.city[r][c] = new House(Type.HEADS);
+                    else if (probGiver.get(c) >= 0.5 && probGiver.get(c) < 1.0)
+                        this.city[r][c] = new House(Type.TAILS);
+                }
             }
         }
     }

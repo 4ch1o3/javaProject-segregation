@@ -2,7 +2,7 @@ public class SegregationDemo {
     public static void main(String[] args) {
         int size = 25;
         double emptyRate = 0.2;
-        double tolerance = 0.3;
+        double tolerance = 0.5;
         boolean diversity = false;
 
         Segregation sim = new Segregation(size, emptyRate);
