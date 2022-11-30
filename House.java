@@ -30,20 +30,21 @@ public class House {
             if(this.neighbors[i].getType() == this.type)
                 cnt++;
         }
-        if(diversity == false) {
-            if((cnt/8)*0.01 >= tolerance)
-                this.state = State.HAPPY;
-            else if((cnt/8)*0.01 < tolerance)
-                this.state = State.UNHAPPY;
-        }
-        else if(diversity == true) {
-            if((cnt/8)*0.01 >= tolerance && cnt != 8)
-                this.state = State.HAPPY;
-            else if((cnt/8)*0.01 >= tolerance && cnt != 8)
-                this.state = State.UNHAPPY;
-        }
-        else {
+        if(this.type == Type.EMPTY)
             this.state = State.NONE;
+        else {
+            if(diversity == false) {
+                if((cnt/8)*0.01 >= tolerance)
+                    this.state = State.HAPPY;
+                else if((cnt/8)*0.01 < tolerance)
+                    this.state = State.UNHAPPY;
+            }
+            else if(diversity == true) {
+                if((cnt/8)*0.01 >= tolerance && cnt != 8)
+                    this.state = State.HAPPY;
+                else if((cnt/8)*0.01 >= tolerance && cnt != 8)
+                    this.state = State.UNHAPPY;
+            }
         }
     }
 
