@@ -47,14 +47,14 @@ public class Segregation {
         // initializing neighbors
         for(int r=0; r<this.size; r++) {
             for(int c=0; c<this.size; c++) {
-                nb[0] = city[(r+size-1)/size][(c+size)/size]; // neighbor at N
-                nb[1] = city[(r+size)/size][(c+size+1)/size]; // neighbor at E
-                nb[2] = city[(r+size)/size][(c+size-1)/size]; // neighbor at W
-                nb[3] = city[(r+size+1)/size][(c+size)/size]; // neighbor at S
-                nb[4] = city[(r+size-1)/size][(c+size+1)/size]; // neighbor at NE
-                nb[5] = city[(r+size-1)/size][(c+size-1)/size]; // neighbor at NW
-                nb[6] = city[(r+size+1)/size][(c+size+1)/size]; // neighbor at SE
-                nb[7] = city[(r+size+1)/size][(c+size-1)/size]; // neighbor at SW
+                nb[0] = city[(r+size-1)%size][(c+size)%size]; // neighbor at N
+                nb[1] = city[(r+size)%size][(c+size+1)%size]; // neighbor at E
+                nb[2] = city[(r+size)%size][(c+size-1)%size]; // neighbor at W
+                nb[3] = city[(r+size+1)%size][(c+size)%size]; // neighbor at S
+                nb[4] = city[(r+size-1)%size][(c+size+1)%size]; // neighbor at NE
+                nb[5] = city[(r+size-1)%size][(c+size-1)%size]; // neighbor at NW
+                nb[6] = city[(r+size+1)%size][(c+size+1)%size]; // neighbor at SE
+                nb[7] = city[(r+size+1)%size][(c+size-1)%size]; // neighbor at SW
                 city[r][c].setNeighbors(nb);
             }
         }

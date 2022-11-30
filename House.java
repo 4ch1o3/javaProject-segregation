@@ -27,8 +27,8 @@ public class House {
         int cnt = 0; // opposite type
         
         for(int i=0; i<this.neighbors.length; i++) {
-            if (this.neighbors[i].getType() == this.type){}
-            else if(this.neighbors[i].getType() == Type.EMPTY){}
+            if (this.neighbors[i].getType() == this.type) { }
+            else if(this.neighbors[i].getType() == Type.EMPTY) { }
             else cnt++;
         }
         if(this.type == Type.EMPTY)
@@ -49,23 +49,23 @@ public class House {
         }
     }
 
-    // move to a new place (swap type and state)
-    public void moveTo(House other) {
-        // this.State = i, other.State = j
-        other.state = State.NONE;
-        other.type = Type.EMPTY;
+    // // move to a new place (swap type and state)
+    // public void moveTo(House other) {
+    //     // this.State = i, other.State = j
+    //     other.state = State.NONE;
+    //     other.type = Type.EMPTY;
 
-        State tempState = State.NONE;
-        Type tempType = Type.EMPTY;
+    //     State tempState = State.NONE;
+    //     Type tempType = Type.EMPTY;
 
-        tempState = this.state;
-        this.state = other.state;
-        other.state = tempState;
+    //     tempState = this.state;
+    //     this.state = other.state;
+    //     other.state = tempState;
 
-        tempType = this.type;
-        this.type = other.type;
-        other.type = tempType;
-    }
+    //     tempType = this.type;
+    //     this.type = other.type;
+    //     other.type = tempType;
+    // }
 
     // return type
     public Type getType() {
